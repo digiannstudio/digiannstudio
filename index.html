@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digi Ann Studio — Sofia of Two Worlds & Mobile Games Coming Soon</title>
+  <meta name="description" content="Official hub for Digi Ann Studio (digiannstudio.workers.dev). Featuring Sofia of Two Worlds 3D animated series and mobile games coming soon." />
+  <style>
+    :root {
+      --bg: #080a12;
+      --surface: rgba(20, 25, 42, 0.84);
+      --surface-solid: #131829;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f6f8fc;
+      --muted: #a3aec7;
+      --accent: #8b5cf6;
+      --accent-pink: #ff5e99;
+      --accent-cyan: #22d3ee;
+      --glow: rgba(139, 92, 246, 0.35);
+      --radius: 20px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Animated Aurora Backdrop */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(255, 94, 153, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.12), transparent 50%);
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.06) translateY(-18px); }
+    }
+
+    /* Interactive Sparkle Trail */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--accent-pink) 60%, transparent 100%);
+      z-index: 999;
+      animation: popFade 0.65s ease-out forwards;
+    }
+
+    @keyframes popFade {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -120%) scale(0.1); opacity: 0; }
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 10, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-orb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      box-shadow: 0 0 14px var(--accent-pink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sound-toggle {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sound-toggle.on {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #ddd6fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.6vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.15rem;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #ffffff 15%, #c4b5fd 52%, #ff7eb3 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 1.85rem;
+      max-width: 560px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      color: #fff;
+      box-shadow: 0 10px 28px var(--glow);
+    }
+
+    .btn-fb {
+      background: rgba(24, 119, 242, 0.16);
+      border-color: rgba(24, 119, 242, 0.45);
+      color: #93c5fd;
+    }
+
+    .btn-yt {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Interactive Hero Stage Card */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .stage-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      max-height: 460px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1e1b4b, #4c1d95, #831843);
+    }
+
+    .stage-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .stage-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .scene-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .scene-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scene-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    /* Showcase Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(139, 92, 246, 0.5);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-media {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(8, 10, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f3e8ff;
+      backdrop-filter: blur(8px);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.15rem;
+      flex: 1;
+    }
+
+    .card-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #c4b5fd;
+    }
+
+    .card-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Coming Soon Mobile Games Section */
+    .games-banner {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(255, 94, 153, 0.12), rgba(34, 211, 238, 0.1));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 26px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .soon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.15);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #67e8f9;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.9rem;
+    }
+
+    .games-banner h3 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .games-banner p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Mini Interactive Stone-Hop Toy */
+    .arcade-box {
+      background: rgba(9, 12, 22, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.15rem;
+    }
+
+    .arcade-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #a5f3fc;
+      margin-bottom: 0.65rem;
+    }
+
+    canvas#hopCanvas {
+      width: 100%;
+      height: 175px;
+      border-radius: 14px;
+      display: block;
+      background: linear-gradient(180deg, #0f172a 0%, #134e4a 100%);
+      cursor: pointer;
+    }
+
+    .arcade-hint {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 0;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .foot-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .games-banner {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-orb"></span>
+        Digi Ann Studio
+      </a>
+      <nav class="nav-links">
+        <a href="#series">Animations</a>
+        <a href="#games">Mobile Games</a>
+        <a href="#socials">Watch & Follow</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="sound-toggle" id="soundBtn" title="Toggle retro chiptune sound effects">
+          🎵 Chiptune SFX: OFF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✨ digiannstudio.workers.dev</div>
+        <h1>Stories That Glow & <span class="grad">Games Coming Soon</span></h1>
+        <p>
+          Welcome to <strong>Digi Ann Studio</strong>! Watch our animated series <em>Sofia of Two Worlds</em>, catch playful character moments, and stay tuned for our upcoming mobile games.
+        </p>
+        <div class="btn-row">
+          <a href="https://www.youtube.com/@DigiAnnStudio" target="_blank" rel="noopener" class="btn btn-yt">
+            ▶ YouTube Channel
+          </a>
+          <a href="https://www.facebook.com/DigiAnnStudio/" target="_blank" rel="noopener" class="btn btn-fb">
+            f Facebook Page
+          </a>
+          <a href="#games" class="btn btn-primary">
+            🎮 Games in Works
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Preview Stage -->
+      <div class="stage-card">
+        <div class="stage-frame">
+          <img
+            id="stageImg"
+            src="images/sofia-of-two-worlds.jpg"
+            alt="Sofia of Two Worlds animated series artwork with Sofia and poodle"
+            onerror="this.style.opacity='0.15'"
+          />
+        </div>
+        <div class="stage-bar">
+          <div class="scene-pills" id="scenePills">
+            <button type="button" class="scene-pill active" data-img="images/sofia-of-two-worlds.jpg" data-caption="Sofia of Two Worlds">
+              ✨ Sofia of Two Worlds
+            </button>
+            <button type="button" class="scene-pill" data-img="images/capyhop-jungle.jpg" data-caption="Mobile Games in Works">
+              🎮 Mobile Games
+            </button>
+            <button type="button" class="scene-pill" data-img="images/studio-shorts.jpg" data-caption="Studio Shorts">
+              🎂 Special Clips
+            </button>
+          </div>
+          <span id="stageCaption" style="font-size:0.82rem;color:#c4b5fd;font-weight:700;">Sofia of Two Worlds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Animation Showcase -->
+    <section id="series">
+      <div class="sec-head">
+        <div>
+          <h2>Animated Series & Shorts</h2>
+          <p>Catch episodes, character stories, and new drops across our official channels.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-media">
+            <span class="badge">Animated Series</span>
+            <img src="images/sofia-of-two-worlds.jpg" alt="Sofia of Two Worlds series cover" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="card-body">
+            <h3>Sofia of Two Worlds</h3>
+            <p>Join Sofia and her furry companion on charming, magical adventures across worlds.</p>
+            <div class="card-links">
+              <a href="https://www.youtube.com/@DigiAnnStudio" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
+              <a href="https://www.facebook.com/DigiAnnStudio/" target="_blank" rel="noopener">Facebook Posts &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <span class="badge">Coming Soon</span>
+            <img src="images/capyhop-jungle.jpg" alt="Digi Ann Studio mobile games preview" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="card-body">
+            <h3>Digi Ann Studio — Mobile Games</h3>
+            <p>Fun casual mobile arcade games currently in the works—test our mini stone-hop teaser below!</p>
+            <div class="card-links">
+              <a href="#games">Play Mini Teaser Below &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media">
+            <span class="badge">Specials & Shorts</span>
+            <img src="images/studio-shorts.jpg" alt="3D animated celebration scene in a cozy studio" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="card-body">
+            <h3>Celebrations & Creative Shorts</h3>
+            <p>Expressive animated shorts and festive clips created by Digi Ann Studio.</p>
+            <div class="card-links">
+              <a href="https://www.facebook.com/DigiAnnStudio/" target="_blank" rel="noopener">See Latest on FB &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile Games in Works + Interactive Mini Teaser -->
+    <section id="games">
+      <div class="games-banner">
+        <div>
+          <span class="soon-chip">🚀 Coming Soon • Mobile Games in Works</span>
+          <h3>Digi Ann Studio — Mobile Games</h3>
+          <p>
+            We're crafting snappy, joyful casual mobile games with retro chiptune sound and arcade energy. Follow our Facebook and YouTube pages for updates and sneak peeks!
+          </p>
+          <div class="btn-row">
+            <a href="https://www.facebook.com/DigiAnnStudio/" target="_blank" rel="noopener" class="btn btn-fb">
+              Get Game Updates on Facebook
+            </a>
+            <a href="https://www.youtube.com/@DigiAnnStudio" target="_blank" rel="noopener" class="btn btn-yt">
+              Watch Sneak Peeks on YouTube
+            </a>
+          </div>
+        </div>
+
+        <div class="arcade-box">
+          <div class="arcade-top">
+            <span>🎮 MINI TEASER: STONE HOP</span>
+            <span>SCORE: <strong id="scoreVal">0</strong></span>
+          </div>
+          <canvas id="hopCanvas" width="420" height="175"></canvas>
+          <div class="arcade-hint">Click or tap the game screen (or press Space) to hop over glowing stones!</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="socials">
+    <div class="container foot-flex">
+      <div><strong>Digi Ann Studio</strong> &bull; digiannstudio.workers.dev</div>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@DigiAnnStudio" target="_blank" rel="noopener">YouTube (@DigiAnnStudio)</a>
+        <a href="https://www.facebook.com/DigiAnnStudio/" target="_blank" rel="noopener">Facebook (@DigiAnnStudio)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Optional WebAudio chiptune blip when user enables sound
+    let soundEnabled = false;
+    let audioCtx = null;
+    const soundBtn = document.getElementById("soundBtn");
+
+    function playBlip(freq = 520, duration = 0.08) {
+      if (!soundEnabled) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.classList.toggle("on", soundEnabled);
+      soundBtn.textContent = soundEnabled ? "🎵 Chiptune SFX: ON" : "🎵 Chiptune SFX: OFF";
+      if (soundEnabled) playBlip(660, 0.1);
+    });
+
+    // Interactive cursor/tap sparkles
+    window.addEventListener("pointerdown", (e) => {
+      const dot = document.createElement("span");
+      dot.className = "sparkle";
+      dot.style.left = e.clientX + "px";
+      dot.style.top = e.clientY + "px";
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 650);
+    });
+
+    // Hero scene switcher
+    const stageImg = document.getElementById("stageImg");
+    const stageCaption = document.getElementById("stageCaption");
+    document.querySelectorAll(".scene-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scene-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        stageImg.style.opacity = "1";
+        stageImg.src = btn.dataset.img;
+        stageCaption.textContent = btn.dataset.caption;
+        playBlip(587, 0.07);
+      });
+    });
+
+    // Mini interactive Stone Hop teaser game
+    const canvas = document.getElementById("hopCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("scoreVal");
+
+    let player = { x: 64, y: 125, vy: 0, r: 14, grounded: true };
+    let stone = { x: 390, y: 132, w: 26, h: 22 };
+    let score = 0;
+    const gravity = 0.65;
+    const groundY = 140;
+
+    function triggerHop() {
+      if (player.grounded) {
+        player.vy = -11.5;
+        player.grounded = false;
+        playBlip(740, 0.08);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", triggerHop);
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        triggerHop();
+      }
+    });
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Jungle ground line
+      ctx.fillStyle = "rgba(34, 211, 238, 0.25)";
+      ctx.fillRect(0, groundY + 12, canvas.width, 3);
+
+      // Physics
+      player.vy += gravity;
+      player.y += player.vy;
+      if (player.y >= groundY) {
+        player.y = groundY;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      // Move stone
+      stone.x -= 4.2;
+      if (stone.x < -stone.w) {
+        stone.x = canvas.width + 20;
+        score += 10;
+        scoreEl.textContent = score;
+        playBlip(880, 0.05);
+      }
+
+      // Collision check (reset score gently on hit)
+      const hitX = player.x + player.r > stone.x && player.x - player.r < stone.x + stone.w;
+      const hitY = player.y + player.r > stone.y;
+      if (hitX && hitY) {
+        score = 0;
+        scoreEl.textContent = score;
+        stone.x = canvas.width + 30;
+        playBlip(220, 0.14);
+      }
+
+      // Draw glowing jungle stone
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.roundRect(stone.x, stone.y, stone.w, stone.h, 6);
+      ctx.fill();
+
+      // Draw character orb
+      ctx.fillStyle = "#ff5e99";
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
